@@ -34,5 +34,9 @@
   "testigos": {
     "name": "Pablo - Reliable Contact",
     "id": "61510db3-e266-4dfb-8dd6-e4f976b1351e"
+  },
+  "narrador": {
+    "name": "Alonso - Podcast Explainer",
+    "id": "4853bafa-52cc-48c8-86a1-1edf8c76e429"
   }
 }
