@@ -321,6 +321,9 @@ const Header: React.FC<{ frame: number; ep: EpisodeData }> = ({ frame, ep }) => 
   const { fps } = useVideoConfig();
   const pop = spring({ frame, fps, config: { damping: 12 } });
   const [a, b, c] = ep.hook;
+  // Los ganchos largos se achican para caber en una sola línea.
+  const chars = (a + b + c).length;
+  const size = chars <= 26 ? 60 : Math.max(42, Math.floor((60 * 26) / chars));
   return (
     <>
       <div
@@ -341,7 +344,7 @@ const Header: React.FC<{ frame: number; ep: EpisodeData }> = ({ frame, ep }) => 
           top: 112,
           width: 960,
           color: '#fff',
-          fontSize: 60,
+          fontSize: size,
           fontWeight: 800,
           lineHeight: 1.05,
           letterSpacing: -1,

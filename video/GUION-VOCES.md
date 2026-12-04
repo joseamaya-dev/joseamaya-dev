@@ -15,6 +15,7 @@ Usa siempre la misma voz para cada personaje, en todos los episodios.
 | Ministro (Iglesia de Cristo) | Adulto, analítico, argumentativo | David – System Architect (MX) |
 | Ministro metodista | Mayor, relajado, cálido | Jorge – Regular Guy (MX) |
 | Sacerdote católico | Adulto, reflexivo, sereno | Iker – Thoughtful Advisor (MX) |
+| Ministro luterano | Adulto, formal, firme | Eduardo – Steady Communicator (MX) |
 
 Idioma: **Spanish**. Busca voces latinoamericanas o mexicanas y prueba antes cada una con una línea corta.
 
