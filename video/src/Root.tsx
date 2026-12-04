@@ -4,6 +4,7 @@ import { Episode } from './Episode';
 import { EPISODES } from './episodes';
 import { buildTimeline, FPS } from './timeline';
 import { DRAW_DEMO_DURATION, DrawDemo } from './draw/DrawDemo';
+import { GA01, GA01_DURATION } from './draw/GA01';
 
 // Una composición por episodio: Ep01, Ep02, …
 export const Root: React.FC = () => (
@@ -21,5 +22,6 @@ export const Root: React.FC = () => (
       />
     ))}
     <Composition id="DrawDemo" component={DrawDemo} durationInFrames={DRAW_DEMO_DURATION} fps={FPS} width={1080} height={1920} />
+      <Composition id="GA01" component={GA01} durationInFrames={GA01_DURATION} fps={FPS} width={1080} height={1920} />
   </>
 );
