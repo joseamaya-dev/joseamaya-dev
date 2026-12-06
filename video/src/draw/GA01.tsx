@@ -1,13 +1,15 @@
-// «La Gran Apostasía» — Episodio 1 (estilo «Draw My Life»).
+// «La Gran Apostasía» — episodios en estilo «Draw My Life».
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
 import { loadFont } from '@remotion/fonts';
 import { Whiteboard } from './engine';
-import { ERASE, FPS, GA01_DURATION, LEAD, SCENES, type Scene, type Words } from './ga01-scenes';
+import { ERASE, FPS, LEAD, type Scene, type Words } from './scenes';
+import { GA01_DURATION, SCENES as GA01_SCENES } from './ga01-scenes';
+import { GA02_DURATION, SCENES as GA02_SCENES } from './ga02-scenes';
 
 loadFont({ family: 'Kalam', url: staticFile('fonts/kalam-700.woff2'), weight: '700' });
 
-export { GA01_DURATION };
+export { GA01_DURATION, GA02_DURATION };
 
 // Divide la narración en fragmentos cortos para el subtítulo.
 function chunks(words: Words): number[][] {
@@ -100,7 +102,10 @@ const Credits: React.FC = () => {
   );
 };
 
-export const GA01: React.FC = () => {
+export const GA01: React.FC = () => <PizarraEpisode scenes={GA01_SCENES} />;
+export const GA02: React.FC = () => <PizarraEpisode scenes={GA02_SCENES} />;
+
+const PizarraEpisode: React.FC<{ scenes: Scene[] }> = ({ scenes: SCENES }) => {
   let t = 0;
   const last = SCENES[SCENES.length - 1]!;
   const lastStart = SCENES.slice(0, -1).reduce((a, s) => a + s.dur, 0);

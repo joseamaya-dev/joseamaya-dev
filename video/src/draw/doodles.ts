@@ -255,3 +255,154 @@ export function scroll(x: number, y: number, w: number, h: number): Shape[] {
     sketch.fill(`M ${l} ${y - h / 2} L ${r} ${y - h / 2} L ${r} ${y + h / 2} L ${l} ${y + h / 2} Z`, SAND, 16, -41),
   ];
 }
+
+// ---------- Episodio 2: animales y objetos ----------
+export const CLAY = '#B5653A';
+
+// Oveja (pies en 0,0; mira a la derecha; flip = -1 para la izquierda).
+export function sheep(x: number, y: number, s = 1, flip = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s, flip);
+  let wool = '';
+  const N = 11;
+  for (let k = 0; k <= N; k++) {
+    const a = (Math.PI * 2 * k) / N;
+    const px = Math.cos(a) * 62;
+    const py = -62 + Math.sin(a) * 36;
+    if (k === 0) wool = `M ${px.toFixed(1)} ${py.toFixed(1)}`;
+    else {
+      const am = (Math.PI * 2 * (k - 0.5)) / N;
+      wool += ` Q ${(Math.cos(am) * 84).toFixed(1)} ${(-62 + Math.sin(am) * 52).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+    }
+  }
+  const head = 'M 52 -84 Q 80 -96 96 -76 Q 100 -60 84 -56 Q 62 -54 52 -66 Z';
+  return [
+    { ...plain(P('M -36 -32 L -38 0 M -14 -28 L -15 0 M 18 -28 L 19 0 M 38 -32 L 41 0'), 2), width: W(s, 6), color: INK },
+    { ...sketch.path(P(wool), 0.4), width: W(s, 5.5), color: INK },
+    { ...sketch.path(P(head), 0.3), width: W(s, 5), color: INK, fast: 2 },
+    sketch.fill(P(head), INK, Math.max(3, 4 * s), 30),
+    { ...plain(P('M 60 -86 Q 52 -100 44 -94'), 3), width: W(s, 5), color: INK },
+    sketch.fill(P(wool + ' Z'), '#D9D6CF', Math.max(6, 12 * s), -41),
+  ];
+}
+
+// Lobo (pies en 0,0; mira a la derecha; flip = -1 para la izquierda).
+export function wolf(x: number, y: number, s = 1, flip = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s, flip);
+  const body = 'M -70 -62 Q -10 -82 46 -68 Q 62 -42 46 -32 Q -10 -26 -60 -34 Q -80 -44 -70 -62 Z';
+  const head = 'M 40 -66 L 56 -100 L 66 -80 L 76 -104 L 82 -78 Q 106 -72 128 -60 L 102 -50 Q 76 -42 50 -46 Z';
+  return [
+    { ...sketch.path(P(body), 0.5), width: W(s, 6), color: INK },
+    { ...sketch.path(P(head), 0.4), width: W(s, 6), color: INK },
+    { ...plain(P('M 36 -34 L 42 0 M 20 -31 L 16 0 M -40 -32 L -46 0 M -56 -36 L -64 0'), 2), width: W(s, 6), color: INK },
+    { ...sketch.path(P('M -68 -56 Q -104 -50 -116 -20'), 0.4), width: W(s, 7), color: INK, fast: 2 },
+    { ...plain(P('M 104 -52 L 108 -45 L 112 -53 L 116 -47 L 120 -55'), 3), width: W(s, 3), color: INK },
+    dot(x + flip * 80 * s, y - 72 * s, W(s, 8)),
+    sketch.fill(P(body), GREY, Math.max(5, 9 * s), -41),
+    sketch.fill(P(head), GREY, Math.max(4, 7 * s), 41),
+    { ...dot(x + flip * 80 * s, y - 72 * s, W(s, 7)), color: RED },
+  ];
+}
+
+export function bread(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const loaf = 'M -90 0 Q -96 -58 0 -62 Q 96 -58 90 0 Q 0 14 -90 0 Z';
+  return [
+    { ...sketch.path(P(loaf), 0.5), width: 6, color: INK },
+    { ...plain(P('M -46 -46 L -30 -22 M -8 -52 L 8 -26 M 30 -48 L 46 -24'), 3), width: 5, color: BROWN },
+    sketch.fill(P(loaf), SAND, 9, -41),
+  ];
+}
+
+export function jar(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const body = 'M -18 -120 Q -14 -96 -42 -76 Q -66 -36 -38 0 L 38 0 Q 66 -36 42 -76 Q 14 -96 18 -120 Z';
+  return [
+    { ...sketch.path(P(body), 0.5), width: 6, color: INK },
+    { ...plain(P('M -26 -124 L 26 -124'), 2), width: 8, color: INK },
+    { ...sketch.path(P('M -30 -86 Q -74 -98 -48 -116 M 30 -86 Q 74 -98 48 -116'), 0.4), width: 6, color: INK },
+    { ...plain(P('M -44 -50 Q 0 -40 44 -50'), 3), width: 4, color: INK },
+    sketch.fill(P(body), CLAY, 9, -41),
+  ];
+}
+
+// Gran cruz roja (✗).
+export function bigX(x: number, y: number, r: number): Shape[] {
+  return [
+    { ...sketch.line(x - r, y - r, x + r, y + r, 0.6), color: RED, width: 11 },
+    { ...sketch.line(x + r, y - r, x - r, y + r, 0.6), color: RED, width: 11 },
+  ];
+}
+
+// Libro abierto (centro del lomo arriba en x,y).
+export function book(x: number, y: number, w: number, h: number, cover = RED): Shape[] {
+  const half = w / 2;
+  const left = `M ${x} ${y} Q ${x - half / 2} ${y - 26} ${x - half} ${y - 10} L ${x - half} ${y + h - 10} Q ${x - half / 2} ${y + h - 26} ${x} ${y + h} Z`;
+  const right = `M ${x} ${y} Q ${x + half / 2} ${y - 26} ${x + half} ${y - 10} L ${x + half} ${y + h - 10} Q ${x + half / 2} ${y + h - 26} ${x} ${y + h} Z`;
+  let lines = '';
+  for (let k = 1; k <= 5; k++) {
+    const yy = y + (h * k) / 7;
+    lines += `M ${x - half + 26} ${yy - 4} L ${x - 24} ${yy + 4} M ${x + 24} ${yy + 4} L ${x + half - 26} ${yy - 4} `;
+  }
+  return [
+    { ...sketch.path(`M ${x - half - 12} ${y - 6} L ${x - half - 12} ${y + h + 4} Q ${x} ${y + h + 26} ${x + half + 12} ${y + h + 4} L ${x + half + 12} ${y - 6}`, 0.4), width: 7, color: cover },
+    { ...sketch.path(left, 0.4), width: 6, color: INK },
+    { ...sketch.path(right, 0.4), width: 6, color: INK },
+    { ...plain(lines.trim(), 4), width: 3.5, color: GREY },
+  ];
+}
+
+// Carta con esquina doblada y sello de cera.
+export function letter(x: number, y: number, w: number, h: number): Shape[] {
+  const l = x - w / 2;
+  const r = x + w / 2;
+  const t = y - h / 2;
+  const b = y + h / 2;
+  const sheet = `M ${l} ${t} L ${r - 50} ${t} L ${r} ${t + 50} L ${r} ${b} L ${l} ${b} Z`;
+  return [
+    { ...sketch.path(sheet, 0.5), width: 6, color: INK },
+    { ...plain(`M ${r - 50} ${t} L ${r - 50} ${t + 50} L ${r} ${t + 50}`, 3), width: 5, color: INK },
+    sketch.fill(sheet, SAND, 22, -41),
+    { ...sketch.circle(r - 40, b - 40, 22, 0.3), width: 6, color: RED },
+    sketch.fill(`M ${r - 56} ${b - 56} L ${r - 24} ${b - 56} L ${r - 24} ${b - 24} L ${r - 56} ${b - 24} Z`, RED, 5, -41),
+  ];
+}
+
+// Globo de diálogo con cola hacia (tx, ty).
+export function bubble(x: number, y: number, w: number, h: number, tx: number, ty: number): Shape[] {
+  const l = x - w / 2;
+  const r = x + w / 2;
+  const t = y - h / 2;
+  const b = y + h / 2;
+  const k = 26;
+  const d = `M ${l + k} ${t} L ${r - k} ${t} Q ${r} ${t} ${r} ${t + k} L ${r} ${b - k} Q ${r} ${b} ${r - k} ${b} L ${x + 30} ${b} L ${tx} ${ty} L ${x - 10} ${b} L ${l + k} ${b} Q ${l} ${b} ${l} ${b - k} L ${l} ${t + k} Q ${l} ${t} ${l + k} ${t} Z`;
+  return [{ ...sketch.path(d, 0.4), width: 5, color: INK }];
+}
+
+// Pila de libros.
+export function bookStack(x: number, y: number, colors = [PURPLE, TEAL, GOLD]): Shape[] {
+  const out: Shape[] = [];
+  colors.forEach((c, i) => {
+    const w = 260 - i * 30;
+    const off = (i % 2 ? 18 : -14);
+    const yy = y - i * 56;
+    const d = `M ${x - w / 2 + off} ${yy - 52} L ${x + w / 2 + off} ${yy - 52} L ${x + w / 2 + off} ${yy} L ${x - w / 2 + off} ${yy} Z`;
+    out.push({ ...sketch.path(d, 0.4), width: 6, color: INK }, sketch.fill(d, c, 10, -41), { ...plain(`M ${x - w / 2 + off + 20} ${yy - 26} L ${x + w / 2 + off - 20} ${yy - 26}`, 3), width: 3, color: '#FFFFFF' });
+  });
+  return out;
+}
+
+// Ángel con alas y trompeta (pies en 0,0).
+export function angel(x: number, y: number, s: number): Shape[] {
+  const P = (d: string, f = 1) => tf(d, x, y, s, f);
+  const wing = 'M -20 -130 Q -60 -204 -150 -218 Q -182 -210 -166 -188 Q -194 -176 -170 -156 Q -192 -140 -164 -126 Q -176 -104 -142 -100 Q -100 -94 -24 -108 Z';
+  const out: Shape[] = [];
+  for (const f of [1, -1]) {
+    out.push({ ...sketch.path(P(wing, f), 0.4), width: W(s, 5), color: INK });
+    out.push({ ...plain(P('M -40 -124 Q -100 -160 -158 -168 M -44 -114 Q -100 -128 -150 -132', f), 3), width: W(s, 3), color: GREY });
+    out.push(sketch.fill(P(wing, f), '#EBC877', Math.max(5, 8 * s), -41));
+  }
+  out.push(...person(x, y, { s, hair: 'long', beard: false, robe: null, sash: GOLD, belt: null, pose: ['raised', 'open'], hairColor: '#C79A3A' }));
+  // trompeta en la mano levantada
+  out.push({ ...sketch.path(P('M -66 -192 L -150 -262 M -150 -262 L -178 -268 L -160 -240 Z'), 0.3), width: W(s, 6), color: GOLD });
+  return out;
+}

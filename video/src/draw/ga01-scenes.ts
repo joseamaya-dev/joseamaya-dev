@@ -13,38 +13,11 @@ import w5 from '../../public/audio/ga01/s5.words.json';
 import w6 from '../../public/audio/ga01/s6.words.json';
 import w7 from '../../public/audio/ga01/s7.words.json';
 
-export const FPS = 30;
-export const LEAD = 8; // fotogramas antes de que empiece la voz
-export const TAIL = 14; // pausa tras la voz, antes de borrar
-export const ERASE = 16; // duración del borrado
-export const END_HOLD = 150; // tarjeta final (última escena)
-
-export type Words = { words: string[]; start: number[]; end: number[] };
-export type Scene = { id: string; audio: string; words: Words; board: Board; dur: number; erase: boolean };
-
-const norm = (w: string) => w.toLowerCase().replace(/[«»¿?¡!.,;:]/g, '');
-
-// Fotograma (local a la escena) en que empieza una palabra; n = enésima aparición.
-function cuer(words: Words) {
-  return (word: string, n = 1, lead = 0.2) => {
-    let seen = 0;
-    const i = words.words.findIndex((w) => norm(w) === word && ++seen === n);
-    if (i < 0) throw new Error(`Palabra no encontrada: ${word}`);
-    return Math.max(0, LEAD + Math.round((words.start[i] - lead) * FPS));
-  };
-}
-
-const VARIETY: Array<Parameters<typeof bust>[3]> = [
-  { hair: 'grey', beard: true, robe: BLUE },
-  { hair: 'short', beard: true, robe: TEAL, hairColor: '#3B2414' },
-  { hair: 'short', beard: false, robe: PURPLE, hairColor: '#6B3E1E' },
-  { hair: 'long', beard: true, robe: BROWN, hairColor: '#2E1C10' },
-  { hair: 'short', beard: true, robe: GREEN, hairColor: '#8A5A2B' },
-  { hair: 'grey', beard: true, robe: SEA },
-];
+import { FPS, LEAD, VARIETY, buildScenes, type Cue } from './scenes';
+export { FPS, LEAD, ERASE, type Scene, type Words } from './scenes';
 
 // ---------------- Escena 1: el gancho ----------------
-function scene1(c: ReturnType<typeof cuer>) {
+function scene1(c: Cue) {
   const b = new Board(70);
   b.writeCentered(0, 'LA GRAN APOSTASÍA', 270, 104, RED, 0.9)
     .draw(0, [sketch.line(110, 300, 970, 294, 0.8)], RED, 8, 140)
@@ -59,7 +32,7 @@ function scene1(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 2: Galilea, los Doce ----------------
-function scene2(c: ReturnType<typeof cuer>) {
+function scene2(c: Cue) {
   const b = new Board(80);
   b.writeCentered(c('alrededor'), 'Año 30 d.C. · Galilea', 230, 84, INK, 0.8)
     .draw(0, [sketch.line(180, 262, 900, 256, 0.8)], RED, 8, 160)
@@ -82,7 +55,7 @@ function scene2(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 3: «Id por todo el mundo» ----------------
-function scene3(c: ReturnType<typeof cuer>) {
+function scene3(c: Cue) {
   const b = new Board(80);
   b.draw(c('cielo'), [...cloud(230, 560, 1.0, SEA), ...cloud(860, 520, 0.9, SEA)], SEA, 6, 160)
     .draw(0, [sketch.path('M 40 1060 Q 540 840 1040 1060', 0.6), sketch.fill('M 40 1060 Q 540 840 1040 1060 Z', GREEN, 16, -30)], BROWN, 7, 160)
@@ -101,7 +74,7 @@ function scene3(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 4: Matías completa a los Doce ----------------
-function scene4(c: ReturnType<typeof cuer>) {
+function scene4(c: Cue) {
   const b = new Board(80);
   const X = [180, 420, 660, 900];
   const Y = [720, 1040, 1360];
@@ -132,7 +105,7 @@ function scene4(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 5: la organización y el edificio ----------------
-function scene5(c: ReturnType<typeof cuer>) {
+function scene5(c: Cue) {
   const b = new Board(80);
   const L = 300;
   const R = 780;
@@ -167,7 +140,7 @@ function scene5(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 6: el evangelio se extiende ----------------
-function scene6(c: ReturnType<typeof cuer>) {
+function scene6(c: Cue) {
   const b = new Board(80);
   const medi =
     'M 30 820 Q 150 740 300 770 Q 360 760 400 830 Q 450 900 520 970 Q 560 900 610 870 Q 650 910 670 970 Q 730 880 810 900 Q 890 880 970 900 Q 1010 950 1015 1010 Q 1005 1070 990 1130 Q 800 1150 650 1110 Q 520 1160 380 1110 Q 220 1080 30 1070 Z';
@@ -204,7 +177,7 @@ function scene6(c: ReturnType<typeof cuer>) {
 }
 
 // ---------------- Escena 7: la advertencia ----------------
-function scene7(c: ReturnType<typeof cuer>) {
+function scene7(c: Cue) {
   const b = new Board(80);
   b.draw(c('apóstoles'), person(250, 1060, { s: 1.75, hair: 'grey', beard: true, robe: BLUE, pose: ['down', 'point'] }), INK, 7, 120)
     .draw(c('grave'), [...cloud(760, 470, 1.5, INK, GREY)], INK, 7, 160)
@@ -217,7 +190,7 @@ function scene7(c: ReturnType<typeof cuer>) {
   return b;
 }
 
-const DEFS: Array<[string, Words, (c: ReturnType<typeof cuer>) => Board]> = [
+export const SCENES = buildScenes('ga01', [
   ['s1', w1, scene1],
   ['s2', w2, scene2],
   ['s3', w3, scene3],
@@ -225,14 +198,6 @@ const DEFS: Array<[string, Words, (c: ReturnType<typeof cuer>) => Board]> = [
   ['s5', w5, scene5],
   ['s6', w6, scene6],
   ['s7', w7, scene7],
-];
-
-export const SCENES: Scene[] = DEFS.map(([id, words, build], i) => {
-  const board = build(cuer(words));
-  const last = i === DEFS.length - 1;
-  const speech = LEAD + Math.ceil(words.end[words.end.length - 1]! * FPS) + TAIL;
-  const body = Math.max(speech, board.end + 12);
-  return { id, audio: `audio/ga01/${id}.wav`, words, board, dur: body + (last ? END_HOLD : ERASE), erase: !last };
-});
+]);
 
 export const GA01_DURATION = SCENES.reduce((a, s) => a + s.dur, 0);
