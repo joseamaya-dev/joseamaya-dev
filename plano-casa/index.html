@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano de casa en terreno</title>
+<meta name="claude:search" content="Plano arquitectónico de una casa de una planta con dos recámaras, dibujado sobre un terreno en pendiente con relleno. Se escriben el frente y el fondo reales del terreno y el plano, las cotas y la tabla de áreas se ajustan solos. Hoja de plano en blanco y negro con terreno color arena, árboles, muro existente y la casa vecina de abajo como límite, junto a la foto de referencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a builder's sheet, exact and calm
+   IDEA the printed architectural floor plan with its title block, dimensions and site context
+   PICTURE the floor plan itself, large, with lot, slope, trees, existing wall and the lower house as the back limit
+   COLOUR white paper, black ink walls, photo-sand lot, tree green, cobalt for dimensions and reference marks A/B
+   TYPE Archivo 800 titles + Archivo text, Archivo Narrow on the drawing
+   LAYOUT plan left, controls + photo right on laptop; phone: title, plan, controls, photo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1214);--ink:light-dark(#17191c,#eceae5);--mute:light-dark(#5d6166,#a3a6aa);--line:light-dark(#d6d4cf,#33373b);--sand:light-dark(#ebe5d8,#2a2722);--sand2:light-dark(#d9d0bd,#3a352d);--green:light-dark(#3f7a3a,#68a85e);--leaf:light-dark(#dcebd5,#1f2d1d);--acc:light-dark(#1d4ed8,#7ea6ff);--panel:light-dark(#f4f3ef,#181c1f);--warn:light-dark(#b42318,#ff8a7a);--ok:light-dark(#1f7a3d,#6fd08c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.lede{max-width:68ch;margin:0;color:var(--mute)}
+.lede b{color:var(--ink)}
+.sheet{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;margin-top:22px;align-items:start}
+.planbox{border:1.5px solid var(--ink);background:var(--bg)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);font-size:13px}
+.tb div{padding:8px 10px;border-left:1px solid var(--line)}
+.tb div:first-child{border-left:0}
+.tb span{display:block;color:var(--mute)}
+.tb b{font-size:16px;white-space:nowrap}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px}
+.panel h3{margin:0 0 10px;font-size:17px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:12px}
+.row label{font-weight:500}
+.num{display:flex;align-items:center;gap:6px}
+.num input{width:92px;font:16px Archivo,sans-serif;padding:9px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;text-align:right}
+.num button,.btn{font:600 15px Archivo,sans-serif;min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.num button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.photo{position:relative;margin:0}
+.photo img{display:block;width:100%;max-height:560px;object-fit:cover;object-position:50% 40%;border:1px solid var(--line)}
+.mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px Archivo,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.photo figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:700;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0;border-top:1.5px solid var(--ink)}
+.st{font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.no{color:var(--warn)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+ol.notes{margin:0;padding-left:1.3em}
+ol.notes li{margin-bottom:10px}
+.small{font-size:14px;color:var(--mute)}
+svg text{font-family:"Archivo Narrow",Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div:nth-child(3){border-left:0}.tb div:nth-child(n+3){border-top:1px solid var(--line)}table{font-size:13px}th,td{padding:7px 5px}.photo img{max-height:440px}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1 id="ttl">Casa de una planta con 2 recámaras sobre terreno de 8 × 14 m</h1>
+<p class="lede">El frente es la esquina desde donde tomaste la foto <b>(A)</b> y el límite de fondo pasa por la esquina de la casa de abajo <b>(B)</b>. Las medidas son <b>estimadas a ojo desde la foto</b>: escribe las reales y el plano se ajusta.</p>
+
+<div class="sheet">
+  <div class="planbox">
+    <div class="fig" id="fig"><svg id="plan" role="img" aria-label="Planta arquitectónica de la casa sobre el terreno"></svg></div>
+    <div class="tb">
+      <div><span>Terreno</span><b id="tLot">112.0 m²</b></div>
+      <div><span>Construcción</span><b id="tBuilt">70.0 m²</b></div>
+      <div><span>Terraza</span><b id="tTer">21.0 m²</b></div>
+      <div><span>Escala gráfica</span><b>barra = 1 m</b></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="panel">
+      <h3>Medidas del terreno</h3>
+      <div class="row"><label for="w">Frente (de A hacia el talud)</label>
+        <div class="num"><button type="button" data-k="w" data-d="-0.5" aria-label="Restar 0.5 m al frente">−</button><input id="w" type="number" inputmode="decimal" min="6" max="16" step="0.1" value="8"><button type="button" data-k="w" data-d="0.5" aria-label="Sumar 0.5 m al frente">+</button></div>
+        <input id="wr" type="range" min="6" max="16" step="0.1" value="8" aria-label="Frente en metros"></div>
+      <div class="row"><label for="d">Fondo (de A hasta B)</label>
+        <div class="num"><button type="button" data-k="d" data-d="-0.5" aria-label="Restar 0.5 m al fondo">−</button><input id="d" type="number" inputmode="decimal" min="10" max="26" step="0.1" value="14"><button type="button" data-k="d" data-d="0.5" aria-label="Sumar 0.5 m al fondo">+</button></div>
+        <input id="dr" type="range" min="10" max="26" step="0.1" value="14" aria-label="Fondo en metros"></div>
+      <label class="chk"><input id="fur" type="checkbox" checked> Mostrar muebles</label>
+      <button class="btn" id="reset" type="button" style="padding:0 16px">Volver a 8 × 14 m</button>
+      <p class="hint">Mide con cinta de A al borde del talud (frente) y de A en línea recta hasta la altura de B (fondo). Valores en metros.</p>
+    </div>
+    <figure class="photo">
+      <div style="position:relative">
+        <img src="foto.jpg" alt="Foto del terreno con relleno de arena, árboles a la izquierda y la casa de abajo al fondo a la derecha">
+        <span class="mk" style="left:88%;top:95%">A</span>
+        <span class="mk" style="left:57%;top:27%">B</span>
+      </div>
+      <figcaption>A: punto de la foto, frente del terreno. B: esquina de la casa de abajo, límite de fondo.</figcaption>
+    </figure>
+  </div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2>Cuadro de áreas</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Espacio</th><th class="n">Medidas</th><th class="n">Área</th><th>Mínimo usual</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td>Total techado</td><td></td><td class="n" id="ftot"></td><td id="fcos"></td></tr></tfoot>
+    </table></div>
+    <p class="small">Mínimos de referencia comunes en reglamentos municipales de México (recámara de 2.70 m de lado y 7 m²). Revisa el de tu municipio.</p>
+  </div>
+  <div>
+    <h2>Antes de construir</h2>
+    <ol class="notes">
+      <li><b>El piso es relleno de arena y grava.</b> No cimentes sobre él tal cual: excava hasta suelo firme o compacta en capas de 20 cm con agua y bailarina. Para este caso conviene losa de cimentación o zapata corrida revisada por un ingeniero.</li>
+      <li><b>Talud del lado de los árboles.</b> Lleva muro de contención (piedra o block armado) con drenes; el pasillo lateral de 1 m sirve para darle mantenimiento y sacar el agua.</li>
+      <li><b>Muro existente con varillas.</b> La casa se pega a ese lindero, por eso ese lado no lleva ventanas. Aprovecha los castillos que ya tienen varilla si están bien anclados.</li>
+      <li><b>Desnivel hacia la casa de abajo.</b> La terraza mira a la montaña; ponle barandal y canaliza la lluvia para que no caiga sobre el techo vecino.</li>
+      <li>Confirma las medidas con escrituras o un topógrafo y tramita la licencia de construcción.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const DEF={w:8,d:14,f:true};
+let st={...DEF};
+try{const s=JSON.parse(localStorage.getItem('plano-casa')||'null');if(s&&s.w&&s.d)st={...DEF,...s}}catch(e){}
+const L=1,F=1,B=3,BU=7,BV=10; // setbacks and base house in metres
+const svg=document.getElementById('plan'),fig=document.getElementById('fig');
+const $=id=>document.getElementById(id);
+const f2=n=>n.toFixed(2),f1=n=>n.toFixed(1);
+
+const rooms=[
+ {k:'r1',n:'Recámara 1',s:'Rec. 1',u:[4.1,7],v:[0,3.6],at:[5.75,2.5],min:{side:2.7,a:7}},
+ {k:'r2',n:'Recámara 2',s:'Rec. 2',u:[0,3],v:[0,3.6],at:[1.3,2.5],min:{side:2.7,a:7}},
+ {k:'bn',n:'Baño',s:'Baño',u:[0,3],v:[3.6,5.4],at:[1.75,4.95],min:{side:1.2,a:2.5}},
+ {k:'co',n:'Cocina',s:'Cocina',u:[4.1,7],v:[3.6,6.6],at:[5.3,5.25],min:{side:1.5,a:3}},
+ {k:'sc',n:'Sala-comedor',s:'Sala',poly:[[0,5.4],[4.1,5.4],[4.1,6.6],[7,6.6],[7,10],[0,10]],u:[0,7],v:[6.6,10],at:[2.6,8.7],min:{side:2.7,a:12}},
+ {k:'pa',n:'Acceso y pasillo',s:'Pasillo',u:[3,4.1],v:[0,5.4],at:[3.55,3.2],rot:true,min:{side:0.9,a:0}}
+];
+const walls=[[3,0,3,5.4],[4.1,0,4.1,5.4],[0,3.6,3,3.6],[4.1,3.6,7,3.6],[0,5.4,3,5.4]];
+const wins=[[0.7,0,2.3,0],[4.8,0,6.4,0],[0,1.0,0,2.4],[0,4.1,0,4.9],[0,6.6,0,8.8],[5.2,10,6.6,10]];
+const doors=[[3.05,0,4.05,0,0,1],[3,2.9,3,2.0,-1,0],[4.1,2.9,4.1,2.0,1,0],[3,3.7,3,4.45,-1,0]];
+const furn=[ // rect u0,v0,u1,v1,type
+ [5.1,0.4,7,1.9,'bed'],[1.1,0.3,3,1.7,'bed'],[4.1,3.0,5.7,3.6,'clo'],[1.4,3.0,3,3.6,'clo'],
+ [0,4.5,0.9,5.4,'shw'],[1.7,3.6,2.15,4.05,'wc'],[0.95,3.6,1.55,4.0,'sink'],
+ [6.4,3.6,7,6.6,'ctr'],[4.1,3.6,4.8,4.3,'fr'],[4.6,6.6,6.4,6.95,'ctr'],
+ [0.9,6.0,2.5,6.9,'tbl'],[6.2,7.3,6.95,9.5,'sofa'],[4.8,7.8,5.5,9.0,'ctbl']
+];
+
+function sync(){
+ $('w').value=st.w;$('wr').value=st.w;$('d').value=st.d;$('dr').value=st.d;$('fur').checked=st.f;
+ try{localStorage.setItem('plano-casa',JSON.stringify(st))}catch(e){}
+ draw();table();
+}
+function setv(k,v){v=parseFloat(v);if(!isFinite(v))return;const lim=k==='w'?[6,16]:[10,26];st[k]=Math.round(Math.min(lim[1],Math.max(lim[0],v))*10)/10;sync()}
+
+function geom(){
+ const sx=(st.w-L)/BU,sy=(st.d-F-B)/BV;
+ return {sx,sy,hx:u=>L+u*sx,hy:v=>F+v*sy};
+}
+function draw(){
+ const W=fig.clientWidth;if(!W)return;
+ const lw=st.w,ld=st.d,G=geom();
+ const minX=-3.3,maxX=lw+1.9,minY=-2.4,maxY=ld+3.9;
+ const ww=maxX-minX,wh=maxY-minY;
+ const H=Math.round(Math.min(W*wh/ww,860,Math.max(420,innerHeight*0.92)));
+ if(Math.abs(fig.clientHeight-H)>1)fig.style.height=H+'px';
+ const k=Math.min(W/ww,H/wh),ox=(W-ww*k)/2,oy=(H-wh*k)/2;
+ const X=x=>ox+(x-minX)*k,Y=y=>oy+(maxY-y)*k;
+ const P=(u,v)=>[X(G.hx(u)),Y(G.hy(v))];
+ const narrow=k<36;
+ const fs=narrow?12:13.5;
+ let o=`<defs><pattern id="hz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--mute)" stroke-width="1.2"/></pattern><pattern id="dk" width="${Math.max(6,0.25*k)}" height="${Math.max(6,0.25*k)}" patternUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="var(--sand2)"/><line x1="0" y1="0" x2="100%" y2="0" stroke="var(--sand)" stroke-width="1.5"/></pattern></defs>`;
+ // lower house beyond back limit
+ const lhx=lw-3.2,lhy=ld+0.25;
+ o+=`<rect x="${X(lhx)}" y="${Y(maxY-0.1)}" width="${X(maxX)-X(lhx)}" height="${Y(lhy)-Y(maxY-0.1)}" fill="var(--panel)" stroke="var(--mute)" stroke-width="1.5"/>`;
+ for(let x=lhx+0.25;x<maxX;x+=0.35)o+=`<line x1="${X(x)}" y1="${Y(maxY-0.1)}" x2="${X(x)}" y2="${Y(lhy)}" stroke="var(--line)" stroke-width="1"/>`;
+ o+=`<text x="${X(lhx+0.35)}" y="${Y(lhy+1.4)}" font-size="${fs}" fill="var(--mute)">${narrow?'Casa de abajo':'Casa de abajo (techo de lámina)'}</text>`;
+ // ground of lot
+ o+=`<rect x="${X(0)}" y="${Y(ld)}" width="${lw*k}" height="${ld*k}" fill="var(--sand)"/>`;
+ // trees / slope on the left
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ o+=`<rect x="${X(minX)}" y="${Y(maxY)}" width="${X(0)-X(minX)}" height="${wh*k}" fill="var(--leaf)"/>`;
+ for(let i=0;i<Math.round(ld*1.1);i++){const cx=-0.5-rnd()*2.6,cy=-1.8+rnd()*(ld+4.6),r=(0.55+rnd()*0.8)*k;o+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${r}" fill="var(--green)" fill-opacity="${0.18+rnd()*0.2}" stroke="var(--green)" stroke-width="1.2"/>`}
+ o+=`<text transform="translate(${X(-1.7)},${Y(ld*0.42)}) rotate(-90)" text-anchor="middle" font-size="${fs}" fill="var(--green)" font-weight="600">Talud y arbolado (baja al arroyo)</text>`;
+ // retaining wall proposal
+ o+=`<line x1="${X(0)}" y1="${Y(-0.2)}" x2="${X(0)}" y2="${Y(ld)}" stroke="var(--ink)" stroke-width="${Math.max(3,0.2*k)}" stroke-dasharray="10 5"/>`;
+ // existing right wall
+ o+=`<rect x="${X(lw)}" y="${Y(ld)}" width="${Math.max(5,0.2*k)}" height="${(ld+0.3)*k}" fill="url(#hz)" stroke="var(--ink)" stroke-width="1.2"/>`;
+ const rb=ld*0.58;o+=`<circle cx="${X(lw)+Math.max(2.5,0.1*k)}" cy="${Y(rb)}" r="3.5" fill="var(--warn)"/><circle cx="${X(lw)+Math.max(2.5,0.1*k)}" cy="${Y(rb-0.45)}" r="3.5" fill="var(--warn)"/>`;
+ // back limit line through B
+ o+=`<line x1="${X(-0.4)}" y1="${Y(ld)}" x2="${X(lw+0.4)}" y2="${Y(ld)}" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="14 4 3 4"/>`;
+ // terrace
+ o+=`<rect x="${X(L)}" y="${Y(ld)}" width="${(lw-L)*k}" height="${B*k}" fill="url(#dk)" stroke="var(--ink)" stroke-width="1"/>`;
+ o+=`<rect x="${X(L+0.15)}" y="${Y(ld-0.15)}" width="${0.75*k}" height="${0.6*k}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>`;
+ o+=`<text x="${X(L+(lw-L)/2)}" y="${Y(ld-B/2)}" text-anchor="middle" font-size="${fs+1}" font-weight="600" fill="var(--ink)">Terraza con vista</text><text x="${X(L+(lw-L)/2)}" y="${Y(ld-B/2)+fs+3}" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">${f2(lw-L)} × ${f2(B)} m · lavadero en la esquina</text>`;
+ // side passage + front strip labels
+ o+=`<text transform="translate(${X(L/2)+4},${Y(F+BV*G.sy*0.25)}) rotate(-90)" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">Pasillo lateral 1.00 m</text>`;
+ o+=`<text x="${X(L+(lw-L)*0.78)}" y="${Y(F/2)+4}" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">Frente y acceso</text>`;
+ // rooms fill
+ const hx0=X(G.hx(0)),hy1=Y(G.hy(BV)),hw=BU*G.sx*k,hh=BV*G.sy*k;
+ o+=`<rect x="${hx0}" y="${hy1}" width="${hw}" height="${hh}" fill="var(--bg)"/>`;
+ // furniture
+ if(st.f){
+  const fc='stroke="var(--mute)" stroke-width="1" fill="none"';
+  for(const [u0,v0,u1,v1,t] of furn){
+   const [a,b]=P(u0,v1),[c,d]=P(u1,v0),w=c-a,h=d-b;
+   if(t==='clo')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" ${fc}/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--mute)"/>`;
+   else if(t==='bed')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="3" ${fc}/>${w>h?`<rect x="${c-0.4*G.sx*k}" y="${b+3}" width="${0.3*G.sx*k}" height="${h-6}" rx="3" ${fc}/>`:`<rect x="${a+3}" y="${b+3}" width="${w-6}" height="${0.3*G.sy*k}" rx="3" ${fc}/>`}`;
+   else if(t==='shw')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" ${fc}/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--mute)"/><line x1="${c}" y1="${b}" x2="${a}" y2="${d}" stroke="var(--mute)"/>`;
+   else if(t==='wc')o+=`<ellipse cx="${a+w/2}" cy="${b+h*0.42}" rx="${w/2}" ry="${h*0.42}" ${fc}/><rect x="${a}" y="${d-h*0.22}" width="${w}" height="${h*0.22}" ${fc}/>`;
+   else if(t==='sink')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" ${fc}/><ellipse cx="${a+w/2}" cy="${b+h*0.55}" rx="${w*0.32}" ry="${h*0.28}" ${fc}/>`;
+   else if(t==='ctr'){o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" fill="var(--panel)" stroke="var(--mute)"/>`;if(h>w){const r=Math.min(w,h)*0.17;o+=`<circle cx="${a+w*0.5}" cy="${b+h*0.22}" r="${r}" ${fc}/><circle cx="${a+w*0.5}" cy="${b+h*0.36}" r="${r}" ${fc}/><rect x="${a+w*0.2}" y="${b+h*0.6}" width="${w*0.6}" height="${h*0.12}" ${fc}/>`}}
+   else if(t==='fr')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" ${fc}/><text x="${a+w/2}" y="${b+h/2+4}" text-anchor="middle" font-size="11" fill="var(--mute)">Ref.</text>`;
+   else if(t==='tbl'){o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="2" ${fc}/>`;for(const fx of [0.25,0.75]){o+=`<rect x="${a+w*fx-5}" y="${b-9}" width="10" height="6" ${fc}/><rect x="${a+w*fx-5}" y="${d+3}" width="10" height="6" ${fc}/>`}}
+   else if(t==='sofa')o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="4" ${fc}/><line x1="${c-w*0.3}" y1="${b+3}" x2="${c-w*0.3}" y2="${d-3}" stroke="var(--mute)"/>`;
+   else o+=`<rect x="${a}" y="${b}" width="${w}" height="${h}" rx="2" ${fc}/>`;
+  }
+ }
+ // walls
+ const ew=Math.max(3.5,0.15*k),iw=Math.max(2.2,0.12*k);
+ o+=`<rect x="${hx0}" y="${hy1}" width="${hw}" height="${hh}" fill="none" stroke="var(--ink)" stroke-width="${ew}"/>`;
+ for(const [u0,v0,u1,v1] of walls){const [a,b]=P(u0,v0),[c,d]=P(u1,v1);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="${iw}"/>`}
+ // windows
+ for(const [u0,v0,u1,v1] of wins){const [a,b]=P(u0,v0),[c,d]=P(u1,v1),hz=b===d,t=ew/2;
+  o+=hz?`<rect x="${a}" y="${b-t}" width="${c-a}" height="${2*t}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="1"/>`
+       :`<rect x="${a-t}" y="${Math.min(b,d)}" width="${2*t}" height="${Math.abs(d-b)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(--ink)" stroke-width="1"/>`}
+ // sliding door to terrace
+ {const [a,b]=P(0.8,10),[c]=P(4.4,10),t=ew/2,m=(a+c)/2;
+  o+=`<rect x="${a}" y="${b-t}" width="${c-a}" height="${2*t}" fill="var(--bg)"/><line x1="${a}" y1="${b-t*0.5}" x2="${m+6}" y2="${b-t*0.5}" stroke="var(--ink)" stroke-width="2"/><line x1="${m-6}" y1="${b+t*0.5}" x2="${c}" y2="${b+t*0.5}" stroke="var(--ink)" stroke-width="2"/>`}
+ // doors
+ for(const [hu,hv,cu,cv,nx,ny] of doors){const [hX,hY]=P(hu,hv),[cX,cY]=P(cu,cv),r=Math.hypot(cX-hX,cY-hY),oX=hX+nx*r,oY=hY-ny*r;
+  const cr=(oX-hX)*(cY-hY)-(oY-hY)*(cX-hX),sw=cr>0?1:0;
+  o+=`<line x1="${hX}" y1="${hY}" x2="${cX}" y2="${cY}" stroke="var(--bg)" stroke-width="${(hv===0?ew:iw)+2}"/><line x1="${hX}" y1="${hY}" x2="${oX}" y2="${oY}" stroke="var(--ink)" stroke-width="1.6"/><path d="M${oX} ${oY}A${r} ${r} 0 0 ${sw} ${cX} ${cY}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>`}
+ // room labels
+ for(const r of rooms){const rw=(r.u[1]-r.u[0])*G.sx,rh=(r.v[1]-r.v[0])*G.sy;let [x,y]=P(r.at[0],r.at[1]);
+  const nm=narrow?r.s:r.n;
+  if(r.rot){o+=`<text transform="translate(${x+4},${y}) rotate(-90)" text-anchor="middle" font-size="${fs-1}" fill="var(--ink)" font-weight="600">${nm}</text>`;continue}
+  const sub=r.k==='sc'?`${f1(area(r,G))} m²`:`${f2(rw)} × ${f2(rh)}`;
+  o+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs+1}" font-weight="600" fill="var(--ink)">${nm}</text><text x="${x}" y="${y+fs+2}" text-anchor="middle" font-size="${fs-1.5}" fill="var(--mute)">${sub}</text>`}
+ // dimensions
+ const dim=(x1,y1,x2,y2,txt,vert)=>{const a=[X(x1),Y(y1)],b=[X(x2),Y(y2)];let s=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--acc)" stroke-width="1.2"/>`;
+  for(const p of [a,b])s+=`<line x1="${p[0]-5}" y1="${p[1]+5}" x2="${p[0]+5}" y2="${p[1]-5}" stroke="var(--acc)" stroke-width="2"/>`;
+  const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+  s+=vert?`<text transform="translate(${mx-6},${my}) rotate(-90)" text-anchor="middle" font-size="${fs+1}" font-weight="600" fill="var(--acc)">${txt}</text>`:`<text x="${mx}" y="${my-6}" text-anchor="middle" font-size="${fs+1}" font-weight="600" fill="var(--acc)">${txt}</text>`;return s};
+ o+=dim(0,-1.25,lw,-1.25,`Frente ${f2(lw)} m`);
+ o+=dim(lw+1.25,0,lw+1.25,ld,`Fondo ${f2(ld)} m`,true);
+ // markers A and B
+ const mk=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" style="stroke:none">${t}</text>`;
+ const ax=X(lw),ay=Y(0);
+ o+=mk(ax,ay,'A')+`<text x="${ax+14}" y="${Y(-2.05)}" text-anchor="end" font-size="${fs}" fill="var(--acc)" font-weight="600">Punto de la foto</text>`;
+ const bx=X(lhx),by=Y(ld);
+ o+=mk(bx,by,'B')+`<text x="${bx-18}" y="${by-10}" text-anchor="end" font-size="${fs}" fill="var(--acc)" font-weight="600">${narrow?'Esquina casa de abajo':'Esquina casa de abajo · límite de fondo'}</text>`;
+ // existing wall label
+ o+=`<text transform="translate(${X(lw)+Math.max(5,0.2*k)+14},${Y(ld*0.25)}) rotate(-90)" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">Muro existente</text>`;
+ o+=`<text transform="translate(${X(0)-10},${Y(ld*0.8)}) rotate(-90)" text-anchor="middle" font-size="${fs-1}" fill="var(--ink)">Muro de contención</text>`;
+ // scale bar + view arrow
+ const sbx=X(minX+0.3),sby=Y(minY+0.45);
+ o+=`<rect x="${sbx}" y="${sby}" width="${k}" height="6" fill="var(--ink)"/><rect x="${sbx+k}" y="${sby}" width="${k}" height="6" fill="none" stroke="var(--ink)"/><text x="${sbx}" y="${sby-6}" font-size="12" fill="var(--ink)">0</text><text x="${sbx+2*k}" y="${sby-6}" text-anchor="middle" font-size="12" fill="var(--ink)">2 m</text>`;
+ svg.innerHTML=o;
+}
+function area(r,G){if(r.poly){let a=0;const p=r.poly;for(let i=0;i<p.length;i++){const [x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1}return Math.abs(a)/2*G.sx*G.sy}return (r.u[1]-r.u[0])*(r.v[1]-r.v[0])*G.sx*G.sy}
+function table(){
+ const G=geom(),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ let html='';
+ for(const r of rooms){const w=(r.u[1]-r.u[0])*G.sx,h=(r.v[1]-r.v[0])*G.sy,a=area(r,G),side=Math.min(w,h);
+  const ok=side>=r.min.side&&a>=r.min.a;
+  const req=r.min.a?`${f2(r.min.side)} m de lado, ${r.min.a} m²`:`${f2(r.min.side)} m de ancho`;
+  html+=`<tr><td>${esc(r.n)}</td><td class="n">${r.poly?'en L, '+f2(BU*G.sx)+' × '+f2(BV*G.sy-5.4*G.sy):f2(w)+' × '+f2(h)}</td><td class="n">${f1(a)} m²</td><td><span class="st ${ok?'ok':'no'}">${ok?'Cumple':'Queda corto'}</span> · ${req}</td></tr>`}
+ const terr=(st.w-L)*B;
+ html+=`<tr><td>Terraza (descubierta)</td><td class="n">${f2(st.w-L)} × ${f2(B)}</td><td class="n">${f1(terr)} m²</td><td></td></tr>`;
+ $('rows').innerHTML=html;
+ const built=BU*G.sx*BV*G.sy,lot=st.w*st.d;
+ $('ftot').textContent=f1(built)+' m²';$('fcos').textContent=`Ocupa ${Math.round(built/lot*100)} % del terreno`;
+ $('tLot').textContent=f1(lot)+' m²';$('tBuilt').textContent=f1(built)+' m²';$('tTer').textContent=f1(terr)+' m²';
+ const fmt=n=>(Math.round(n*10)/10).toString();
+ $('ttl').textContent=`Casa de una planta con 2 recámaras sobre terreno de ${fmt(st.w)} × ${fmt(st.d)} m`;
+}
+for(const k of ['w','d']){$(k).addEventListener('change',e=>setv(k,e.target.value));$(k+'r').addEventListener('input',e=>setv(k,e.target.value))}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>setv(b.dataset.k,st[b.dataset.k]+parseFloat(b.dataset.d))));
+$('fur').addEventListener('change',e=>{st.f=e.target.checked;sync()});
+$('reset').addEventListener('click',()=>{st={...DEF};sync()});
+let lastW=0;const ro=new ResizeObserver(()=>{const w=fig.clientWidth;if(w!==lastW){lastW=w;draw()}});ro.observe(fig);
+sync();
+}
+</script>
+</body>
+</html>
