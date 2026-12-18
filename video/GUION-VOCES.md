@@ -17,6 +17,7 @@ Usa siempre la misma voz para cada personaje, en todos los episodios.
 | Sacerdote católico | Adulto, reflexivo, sereno | Iker – Thoughtful Advisor (MX) |
 | Ministro luterano | Adulto, formal, firme | Eduardo – Steady Communicator (MX) |
 | Representante (Testigos de Jehová) | Adulto, claro, cordial | Pablo – Reliable Contact (MX) |
+| Ministro adventista | Adulto, sereno, amable | Rodrigo – Calm Companion (latino) |
 
 Idioma: **Spanish**. Busca voces latinoamericanas o mexicanas y prueba antes cada una con una línea corta.
 
