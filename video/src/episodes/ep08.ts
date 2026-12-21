@@ -9,7 +9,7 @@ export const EP08: EpisodeData = {
   id: 'ep08',
   number: 8,
   hook: ['¿', 'SÁBADO', ' o domingo?'],
-  next: 'Próximo episodio: una nueva acusación',
+  next: 'Próximo episodio: ¿Cómo saber si José Smith fue profeta?',
   lines: [
     { speaker: 'juez', text: 'Tiene la palabra el representante adventista.' },
     {
