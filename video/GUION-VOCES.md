@@ -19,6 +19,7 @@ Usa siempre la misma voz para cada personaje, en todos los episodios.
 | Representante (Testigos de Jehová) | Adulto, claro, cordial | Pablo – Reliable Contact (MX) |
 | Ministro adventista | Adulto, sereno, amable | Rodrigo – Calm Companion (MX) |
 | Agnóstico | Adulto, directo, escéptico | Salvador – Supportive Partner (MX) |
+| Ministro (Iglesia Unida de Canadá) | Mayor, calmado, explicativo | Jose – Patient Explainer (MX) |
 
 Idioma: **Spanish**. Busca voces latinoamericanas o mexicanas y prueba antes cada una con una línea corta.
 
