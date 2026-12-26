@@ -6,10 +6,11 @@ import { Whiteboard } from './engine';
 import { ERASE, FPS, LEAD, type Scene, type Words } from './scenes';
 import { GA01_DURATION, SCENES as GA01_SCENES } from './ga01-scenes';
 import { GA02_DURATION, SCENES as GA02_SCENES } from './ga02-scenes';
+import { GA03_DURATION, SCENES as GA03_SCENES } from './ga03-scenes';
 
 loadFont({ family: 'Kalam', url: staticFile('fonts/kalam-700.woff2'), weight: '700' });
 
-export { GA01_DURATION, GA02_DURATION };
+export { GA01_DURATION, GA02_DURATION, GA03_DURATION };
 
 // Divide la narración en fragmentos cortos para el subtítulo.
 function chunks(words: Words): number[][] {
@@ -104,6 +105,7 @@ const Credits: React.FC = () => {
 
 export const GA01: React.FC = () => <PizarraEpisode scenes={GA01_SCENES} />;
 export const GA02: React.FC = () => <PizarraEpisode scenes={GA02_SCENES} />;
+export const GA03: React.FC = () => <PizarraEpisode scenes={GA03_SCENES} />;
 
 const PizarraEpisode: React.FC<{ scenes: Scene[] }> = ({ scenes: SCENES }) => {
   let t = 0;

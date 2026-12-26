@@ -406,3 +406,99 @@ export function angel(x: number, y: number, s: number): Shape[] {
   out.push({ ...sketch.path(P('M -66 -192 L -150 -262 M -150 -262 L -178 -268 L -160 -240 Z'), 0.3), width: W(s, 6), color: GOLD });
   return out;
 }
+
+// ---------- Episodio 3 ----------
+export const WEED = '#4F6B3A';
+
+// Espiga de trigo (base en x,y).
+export function wheat(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  let grains = '';
+  for (let k = 0; k < 5; k++) {
+    const gy = -150 - k * 16;
+    grains += `M 0 ${gy} Q -16 ${gy - 6} -14 ${gy - 20} M 0 ${gy} Q 16 ${gy - 6} 14 ${gy - 20} `;
+  }
+  return [
+    { ...plain(P('M 0 0 Q 6 -80 0 -150 L 0 -238'), 2), width: W(s, 5), color: '#B08A2E' },
+    { ...plain(P(grains.trim() + ' M 0 -232 L 0 -250'), 3), width: W(s, 6), color: GOLD },
+    { ...plain(P('M 2 -60 Q 24 -80 30 -110'), 3), width: W(s, 4), color: '#B08A2E' },
+  ];
+}
+
+// Cizaña (mala hierba oscura).
+export function tare(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  return [
+    { ...plain(P('M 0 0 L -8 -60 L 6 -110 L -4 -170 M 0 -40 L -30 -80 M 2 -90 L 30 -126 M -4 -140 L -28 -176'), 2), width: W(s, 5), color: WEED },
+    { ...plain(P('M -4 -170 Q -14 -186 -4 -196 Q 6 -186 -4 -170'), 3), width: W(s, 5), color: '#2F3A24' },
+  ];
+}
+
+export function moon(x: number, y: number, r: number): Shape[] {
+  const d = `M ${x} ${y - r} Q ${x - r * 1.5} ${y} ${x} ${y + r} Q ${x - r * 0.7} ${y} ${x} ${y - r} Z`;
+  let stars = '';
+  for (const [sx, sy] of [[-180, -40], [-90, 70], [120, -60], [190, 40], [60, 110]]) stars += `M ${x + sx - 10} ${y + sy} L ${x + sx + 10} ${y + sy} M ${x + sx} ${y + sy - 10} L ${x + sx} ${y + sy + 10} `;
+  return [
+    { ...sketch.path(d, 0.4), width: 6, color: GOLD },
+    sketch.fill(d, GOLD, 7, -41),
+    { ...plain(stars.trim(), 4), width: 4, color: GOLD },
+  ];
+}
+
+// Tablas de la ley.
+export function tablets(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const one = (ox: number) => `M ${ox - 60} 0 L ${ox - 60} -120 Q ${ox - 60} -170 ${ox} -170 Q ${ox + 60} -170 ${ox + 60} -120 L ${ox + 60} 0 Z`;
+  let lines = '';
+  for (const ox of [-64, 64]) for (let k = 0; k < 5; k++) lines += `M ${ox - 36} ${-130 + k * 24} L ${ox + 36} ${-130 + k * 24} `;
+  return [
+    { ...sketch.path(P(one(-64)), 0.4), width: 6, color: INK },
+    { ...sketch.path(P(one(64)), 0.4), width: 6, color: INK },
+    { ...plain(P(lines.trim()), 4), width: 4, color: GREY },
+    sketch.fill(P(one(-64)), '#BDB4A6', 12, -41),
+    sketch.fill(P(one(64)), '#BDB4A6', 12, -41),
+  ];
+}
+
+// Escudo.
+export function shield(x: number, y: number, s = 1, color = BLUE): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const d = 'M 0 -170 Q 80 -130 140 -140 Q 150 20 0 120 Q -150 20 -140 -140 Q -80 -130 0 -170 Z';
+  return [{ ...sketch.path(P(d), 0.4), width: 8, color: INK }, sketch.fill(P(d), color, 14, -41)];
+}
+
+// Puerta entreabierta.
+export function door(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  return [
+    { ...sketch.path(P('M -80 0 L -80 -300 L 80 -300 L 80 0'), 0.4), width: 7, color: INK },
+    { ...sketch.path(P('M -80 0 L -20 -20 L -20 -280 L -80 -300'), 0.4), width: 6, color: INK },
+    sketch.fill(P('M -80 0 L -20 -20 L -20 -280 L -80 -300 Z'), BROWN, 9, -41),
+    sketch.fill(P('M -20 -20 L 80 0 L 80 -300 L -20 -280 Z'), '#2E2E2E', 10, 30),
+    { ...sketch.circle(x - 34 * s, y - 150 * s, 6 * s, 0.2), width: 5, color: GOLD },
+  ];
+}
+
+// Candelero de oro (lit = llama encendida, dim = débil).
+export function lampstand(x: number, y: number, s = 1, flame: 'lit' | 'dim' = 'lit'): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const out: Shape[] = [
+    { ...plain(P('M -40 0 L 40 0 M -24 0 Q 0 -20 24 0 M 0 -14 L 0 -150 M -28 -150 L 28 -150'), 2), width: W(s, 7), color: '#B08A2E' },
+  ];
+  const f = 'M 0 -160 Q -22 -190 0 -232 Q 22 -190 0 -160 Z';
+  if (flame === 'lit') out.push({ ...sketch.path(P(f), 0.3), width: W(s, 5), color: RED }, sketch.fill(P(f), GOLD, 5, 20));
+  else out.push({ ...plain(P('M 0 -160 Q -8 -176 0 -186 Q 8 -176 0 -160 M -6 -196 Q -14 -214 -2 -230 M 8 -200 Q 14 -216 6 -232'), 3), width: W(s, 4), color: GREY });
+  return out;
+}
+
+// Lápida.
+export function tombstone(x: number, y: number, s = 1): Shape[] {
+  const P = (d: string) => tf(d, x, y, s);
+  const d = 'M -60 0 L -60 -120 Q -60 -180 0 -180 Q 60 -180 60 -120 L 60 0 Z';
+  return [
+    { ...sketch.path(P(d), 0.4), width: 6, color: INK },
+    { ...plain(P('M -34 -110 L 34 -110 M -26 -84 L 26 -84 M -30 -58 L 30 -58'), 3), width: 4, color: GREY },
+    sketch.fill(P(d), '#A9ADB3', 11, -41),
+    { ...plain(P('M -90 2 L 90 2'), 2), width: 6, color: BROWN },
+  ];
+}
