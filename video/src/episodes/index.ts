@@ -11,6 +11,7 @@ import { EP10 } from './ep10';
 import { EP11 } from './ep11';
 import { EP12 } from './ep12';
 import { EP13 } from './ep13';
+import { EP14 } from './ep14';
 
-export const EPISODES = [EP01, EP02, EP03, EP04, EP05, EP06, EP07, EP08, EP09, EP10, EP11, EP12, EP13];
+export const EPISODES = [EP01, EP02, EP03, EP04, EP05, EP06, EP07, EP08, EP09, EP10, EP11, EP12, EP13, EP14];
 export type { EpisodeData, Line, SpeakerId } from './types';
