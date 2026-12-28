@@ -78,7 +78,7 @@ const SceneView: React.FC<{ scene: Scene }> = ({ scene }) => {
   );
 };
 
-const Credits: React.FC = () => {
+const Credits: React.FC<{ lines?: [string, string] }> = ({ lines }) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: 'clamp' });
   return (
@@ -97,9 +97,9 @@ const Credits: React.FC = () => {
         lineHeight: 1.35,
       }}
     >
-      Basado en «La Gran Apostasía», de James E. Talmage (1909).
+      {lines ? lines[0] : 'Basado en «La Gran Apostasía», de James E. Talmage (1909).'}
       <br />
-      Adaptación libre · Canal no oficial
+      {lines ? lines[1] : 'Adaptación libre · Canal no oficial'}
     </div>
   );
 };
@@ -109,7 +109,7 @@ export const GA02: React.FC = () => <PizarraEpisode scenes={GA02_SCENES} />;
 export const GA03: React.FC = () => <PizarraEpisode scenes={GA03_SCENES} />;
 export const GA04: React.FC = () => <PizarraEpisode scenes={GA04_SCENES} />;
 
-const PizarraEpisode: React.FC<{ scenes: Scene[] }> = ({ scenes: SCENES }) => {
+export const PizarraEpisode: React.FC<{ scenes: Scene[]; credits?: [string, string] }> = ({ scenes: SCENES, credits }) => {
   let t = 0;
   const last = SCENES[SCENES.length - 1]!;
   const lastStart = SCENES.slice(0, -1).reduce((a, s) => a + s.dur, 0);
@@ -126,7 +126,7 @@ const PizarraEpisode: React.FC<{ scenes: Scene[] }> = ({ scenes: SCENES }) => {
         );
       })}
       <Sequence from={lastStart + speechEnd}>
-        <Credits />
+        <Credits lines={credits} />
       </Sequence>
     </AbsoluteFill>
   );
