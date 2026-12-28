@@ -21,6 +21,7 @@ Usa siempre la misma voz para cada personaje, en todos los episodios.
 | Agnóstico | Adulto, directo, escéptico | Salvador – Supportive Partner (MX) |
 | Ministro (Iglesia Unida de Canadá) | Mayor, calmado, explicativo | Jose – Patient Explainer (MX) |
 | Ateo | Adulto, seguro, incisivo | Esteban – Crisp Operator (MX) |
+| Clérigo anglicano | Adulto, mesurado, formal | Emiliano – Ease Specialist (MX) |
 
 Idioma: **Spanish**. Busca voces latinoamericanas o mexicanas y prueba antes cada una con una línea corta.
 

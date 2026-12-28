@@ -16,8 +16,9 @@ import { EP11 } from '../src/episodes/ep11.ts';
 import { EP12 } from '../src/episodes/ep12.ts';
 import { EP13 } from '../src/episodes/ep13.ts';
 import { EP14 } from '../src/episodes/ep14.ts';
+import { EP15 } from '../src/episodes/ep15.ts';
 
-const EPISODES = { ep01: EP01, ep02: EP02, ep03: EP03, ep04: EP04, ep05: EP05, ep06: EP06, ep07: EP07, ep08: EP08, ep09: EP09, ep10: EP10, ep11: EP11, ep12: EP12, ep13: EP13, ep14: EP14 };
+const EPISODES = { ep01: EP01, ep02: EP02, ep03: EP03, ep04: EP04, ep05: EP05, ep06: EP06, ep07: EP07, ep08: EP08, ep09: EP09, ep10: EP10, ep11: EP11, ep12: EP12, ep13: EP13, ep14: EP14, ep15: EP15 };
 const ep = EPISODES[process.argv[2] || 'ep01'];
 if (!ep) throw new Error(`Episodio desconocido: ${process.argv[2]}`);
 const force = process.argv.includes('--force');
